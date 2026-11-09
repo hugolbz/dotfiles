@@ -6,6 +6,7 @@
 # . .bashrc
 # install_font FiraMono
 # dotfiles config --local status.showUntrackedFiles no
+# dotfiles config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
 
 ## Finish nvim install
 # nvim +MasonInstallAll

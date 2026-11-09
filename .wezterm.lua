@@ -297,10 +297,12 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
     end
 
     if has_unseen_output then
-        -- Use the active scheme's ANSI blue so the indicator adapts to any
-        -- theme, falling back to the previous hardcoded color if needed.
-        local unseen_fg = (config.resolved_palette and config.resolved_palette.ansi
-            and config.resolved_palette.ansi[4]) or '#28719c'
+        -- Bright blue indicator so it's visible on the always-dark top bar.
+        -- Blue is index 5 in the ansi/brights arrays
+        -- (1=black 2=red 3=green 4=yellow 5=blue 6=magenta 7=cyan 8=white),
+        -- falling back to a fixed blue if the palette is unavailable.
+        local unseen_fg = (config.resolved_palette and config.resolved_palette.brights
+            and config.resolved_palette.brights[5]) or '#28719c'
         table.insert(elements, { Foreground = { Color = unseen_fg } })
     end
 
